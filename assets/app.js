@@ -343,6 +343,81 @@
     }).join("");
   }
 
+  /* ---------------- market benchmark ---------------- */
+  if (G.market) {
+    var M = G.market;
+    var mf = $("#marketFormsBody");
+    if (mf) {
+      mf.innerHTML = M.forms.map(function (f) {
+        return '<tr><td style="font-weight:700;color:#16233a">' + f.type + '</td>' +
+          '<td style="font-size:12px;color:#66768f">' + f.sample + '</td>' +
+          '<td>' + f.way + '</td>' +
+          '<td style="font-size:12.4px;color:#3c4b63">' + f.why + '</td>' +
+          '<td><span class="badge b-m">' + f.fit + '</span></td></tr>';
+      }).join("");
+    }
+
+    var mp = $("#marketPoints");
+    if (mp) {
+      mp.innerHTML = M.points.map(function (p) {
+        return '<div class="asset"><b>' + p[0] + '</b><span><strong>' + p[1] + '</strong>' + p[2] + '</span></div>';
+      }).join("");
+    }
+
+    var mr = $("#marketReasons");
+    if (mr) {
+      mr.innerHTML = M.reasons.map(function (r) {
+        return '<div class="formula"><div class="fi">' + r.k + '</div><div><div class="fx">' + r.h + '</div><div class="fe">' + r.d + '</div></div></div>';
+      }).join("");
+    }
+
+    var mcb = $("#marketCopyBody");
+    if (mcb) {
+      mcb.innerHTML = M.copyBans.map(function (b) {
+        return '<tr><td style="color:#b42323;font-weight:600">' + b[0] + '</td><td>' + b[1] + '</td></tr>';
+      }).join("");
+    }
+
+    var mfl = $("#marketFindList");
+    if (mfl) {
+      mfl.innerHTML = M.findRules.map(function (x) { return '<li>' + x + '</li>'; }).join("");
+    }
+
+    var mtb = $("#marketTearBody");
+    if (mtb) {
+      mtb.innerHTML = M.tearFields.map(function (r) {
+        return '<tr><td style="font-weight:700;color:#16233a;white-space:nowrap">' + r[0] + '</td><td>' + r[1] + '</td></tr>';
+      }).join("");
+    }
+
+    var mst = $("#marketStructure");
+    if (mst) {
+      mst.innerHTML = M.structureActions.map(function (x) { return '<li>' + x + '</li>'; }).join("");
+    }
+
+    var mbb = $("#marketBottleneckBody");
+    if (mbb) {
+      mbb.innerHTML = M.bottleneck.map(function (b) {
+        return '<tr><td style="font-weight:800;color:#1d4ed8">' + b.s + '</td><td>' + b.p + '</td><td>' + b.a + '</td>' +
+          '<td style="color:#0f766e;font-weight:600;font-size:12px">' + b.m + '</td></tr>';
+      }).join("");
+    }
+
+    var me = $("#marketEdges");
+    if (me) {
+      me.innerHTML = M.edges.map(function (e) {
+        return '<div class="card phase" style="--c:' + e.c + '"><div class="p-tag">' + e.tag + '</div><h3>' + e.h + '</h3><p>' + e.d + '</p></div>';
+      }).join("");
+    }
+
+    var md = $("#marketDays");
+    if (md) {
+      md.innerHTML = M.days.map(function (d, i) {
+        return '<div class="page-row"><div class="pno">' + (i + 1) + '</div><div class="pt">' + d.d + '</div><div class="pd"><b>' + d.t + '</b> · ' + d.x + '</div></div>';
+      }).join("");
+    }
+  }
+
   /* ---------------- nav active ---------------- */
   var links = $$("#nav a");
   var secs = links.map(function (a) { return document.getElementById(a.getAttribute("data-target")); }).filter(Boolean);
