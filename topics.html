@@ -315,6 +315,7 @@ footer{text-align:center;color:var(--ink3);font-size:12px;padding:38px 20px 50px
       <button class="btn ghost" id="copyTitles">复制标题清单</button>
       <button class="btn ghost" id="copyTsv">复制表格（直接粘 Excel）</button>
       <button class="btn ghost" onclick="window.print()">打印 / 存 PDF</button>
+      <a class="btn ghost" style="text-decoration:none" href="topic-08.html">第 08 期成品 · 图卡 + 文案</a>
     </div>
   </section>
 
@@ -548,7 +549,7 @@ const TOPICS = [
  hook:"评论区说说孩子分数段，我回一句卡在哪",asset:"初一数学全景图 / 初一上 12 张图卡",
  why:"「小学学霸滑坡」是初一家长最大公约数焦虑"},
 
-{id:8,title:"期末前两周，深圳初中数学只做这 3 件事",alt:"期末只剩 14 天，数学别乱刷了",stage:"初中",pillar:"考试节点",who:"学生",fmt:"图文",pr:"P0",win:"1月 / 6月 期末前",
+{id:8,title:"期末前两周，深圳初中数学只做这 3 件事",alt:"期末只剩 14 天，数学别乱刷了",stage:"初中",pillar:"考试节点",who:"学生",fmt:"图文",pr:"P0",win:"1月 / 6月 期末前",detail:"topic-08.html",
  pts:["错题回炉：只重做错过的题","限时套卷：按考试时长掐表","公式定理卡：每天 10 分钟默写"],
  hook:"收藏 + 评论区回「期末」领 14 天清单",asset:"初一上期末真题集",
  why:"时间敏感 + 立刻能照做，收藏率最高的一类"},
@@ -731,6 +732,7 @@ function cardHTML(t){
       <span class="pill ghost">${t.stage}</span>
       <span class="pill ghost">${t.who}</span>
       <span class="pill ghost">${t.fmt}</span>
+      ${t.detail?'<span class="pill green">成品</span>':''}
       <span class="pill pr" style="margin-left:auto">${t.pr}</span>
     </div>
     <h3 class="ttl">${esc(t.title)}</h3>
@@ -742,6 +744,7 @@ function cardHTML(t){
     <div class="thook"><b>转粉钩子</b>${esc(t.hook)}</div>
     <div class="tfoot">
       <span class="why">${esc(t.why)}</span>
+      ${t.detail?`<a class="copy-btn" style="text-decoration:none" href="${t.detail}">成品 · 下载 →</a>`:""}
       <label class="pub-label"><input type="checkbox" data-pub="${t.id}" ${pub?"checked":""}>已发布</label>
       <button class="copy-btn" data-copy-md="${t.id}">复制</button>
     </div>
@@ -888,6 +891,7 @@ function topicMd(t){
    + `- 核心要点：\n${t.pts.map(p=>"  - "+p).join("\n")}\n`
    + `- 转粉钩子：${t.hook}\n`
    + `- 对应素材：${t.asset}\n`
+   + (t.detail?`- 成品页：${t.detail}\n`:"")
    + `- 为什么能爆：${t.why}\n`;
 }
 

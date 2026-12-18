@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 08 期 · 期末前两周，初一数学只做 3 件事</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f6b5c'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='white' font-family='sans-serif'%3E%CF%80%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#f5f2ea; --panel:#fdfbf7; --card:#ffffff;
+  --ink:#16211d; --ink2:#46514c; --ink3:#8b948e;
+  --line:#e3dfd4; --line2:#efecE3;
+  --accent:#0f6b5c; --accent-ink:#0a4b41; --soft:#e7f2ef;
+  --amber:#b9772a; --amber-soft:#faf0e1;
+  --red:#a8452b; --red-soft:#f9eae5;
+  --blue:#2f5f96; --blue-soft:#e8eef7;
+  --violet:#6a4a9c; --violet-soft:#efeaf8;
+  --rose:#b03a67; --rose-soft:#fae8ef;
+  --shadow:0 1px 2px rgba(22,33,29,.04), 0 8px 24px -18px rgba(22,33,29,.35);
+  --radius:14px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;color:var(--ink);line-height:1.7;background:
+  radial-gradient(1100px 520px at 92% -8%, rgba(15,107,92,.10), transparent 60%),
+  radial-gradient(900px 480px at -10% 30%, rgba(185,119,42,.07), transparent 60%),var(--bg);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-underline-offset:3px}
+button{font-family:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+/* gate */
+body.locked{overflow:hidden}
+body.locked .topbar, body.locked main, body.locked footer{display:none}
+#gate{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:24px;
+  background:radial-gradient(900px 520px at 85% 0%, rgba(15,107,92,.14), transparent 60%),radial-gradient(700px 420px at 10% 100%, rgba(185,119,42,.10), transparent 60%),var(--bg)}
+.gate-card{width:min(390px,100%);background:var(--card);border:1px solid var(--line);border-radius:20px;padding:32px 28px 24px;text-align:center;box-shadow:0 30px 70px -34px rgba(22,33,29,.5)}
+.gate-icon{width:50px;height:50px;margin:0 auto 16px;border-radius:15px;background:var(--soft);color:var(--accent);display:flex;align-items:center;justify-content:center}
+.gate-card h2{font-size:18px;margin:0 0 6px;font-weight:750}
+.gate-card p{font-size:12.5px;color:var(--ink3);margin:0 0 20px}
+.gate-form{display:flex;gap:8px}
+.gate-form input{flex:1;min-width:0;border:1px solid var(--line);background:var(--panel);border-radius:11px;padding:10px 12px;font-size:15px;letter-spacing:.14em;color:var(--ink);outline:none;font-family:inherit;text-align:center}
+.gate-form input::placeholder{letter-spacing:0;font-size:13.5px;color:var(--ink3)}
+.gate-form input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(15,107,92,.14)}
+.gate-form .btn{border-radius:11px;padding:10px 18px;flex:none}
+.gate-err{height:18px;font-size:12px;color:var(--red);margin-top:10px}
+.gate-card.shake{animation:shake .28s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+
+.topbar{position:sticky;top:0;z-index:50;backdrop-filter:blur(10px);background:rgba(245,242,234,.86);border-bottom:1px solid var(--line)}
+.tb-inner{max-width:1120px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:14px}
+.brand{font-weight:800;font-size:14px;color:var(--ink);text-decoration:none;white-space:nowrap}
+.brand span{font-weight:500;color:var(--ink3);margin-left:4px}
+.tb-right{margin-left:auto;display:flex;gap:8px;align-items:center}
+.tb-link{font-size:13px;color:var(--ink2);text-decoration:none;padding:6px 10px;border-radius:8px}
+.tb-link:hover{background:var(--soft);color:var(--accent)}
+
+.hero{padding:42px 0 10px}
+.tags{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}
+.tag{font-size:12px;padding:3px 10px;border-radius:999px;font-weight:600;white-space:nowrap}
+.tag.green{background:var(--soft);color:var(--accent-ink)}
+.tag.amber{background:var(--amber-soft);color:var(--amber)}
+.tag.blue{background:var(--blue-soft);color:var(--blue)}
+.tag.ghost{background:transparent;border:1px solid var(--line);color:var(--ink2);font-weight:500}
+h1{font-size:clamp(26px,3.8vw,40px);line-height:1.28;margin:0 0 10px;font-weight:800;letter-spacing:-.015em}
+.lead{color:var(--ink2);font-size:14.5px;max-width:760px;margin:0 0 18px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 8px}
+.btn{border:none;background:var(--accent);color:#fff;font-size:13.5px;padding:9px 16px;border-radius:10px;cursor:pointer;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{filter:brightness(1.07)}
+.btn.ghost{background:var(--card);border:1px solid var(--line);color:var(--ink2);font-weight:500}
+.btn.ghost:hover{border-color:var(--accent);color:var(--accent)}
+.callout{border-left:3px solid var(--amber);background:var(--amber-soft);color:var(--ink2);font-size:13px;padding:10px 14px;border-radius:0 10px 10px 0;margin-top:14px;max-width:820px}
+.callout b{color:var(--ink)}
+
+section.blk{padding:38px 0 6px}
+.sec-head{display:flex;align-items:baseline;gap:10px;margin-bottom:4px}
+.sec-no{font-size:12px;font-weight:800;letter-spacing:.12em;color:var(--accent)}
+.sec-head h2{font-size:21px;margin:0;font-weight:700;letter-spacing:-.01em}
+.sec-note{color:var(--ink2);font-size:13.5px;margin:4px 0 16px;max-width:760px}
+
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+@media(max-width:900px){.cards{grid-template-columns:repeat(2,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column}
+.card .shot{display:block;position:relative;background:#efe9dc}
+.card .shot img{display:block;width:100%;height:auto}
+.card .meta{padding:10px 12px 12px;display:flex;align-items:center;gap:8px}
+.card .meta b{font-size:12.5px;font-weight:700}
+.card .meta a{margin-left:auto;font-size:12px;text-decoration:none;border:1px solid var(--line);border-radius:8px;padding:4px 9px;color:var(--ink2)}
+.card .meta a:hover{border-color:var(--accent);color:var(--accent)}
+
+.copyblock{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;margin-bottom:12px;position:relative;box-shadow:var(--shadow)}
+.copyblock .k{font-size:12px;font-weight:700;color:var(--accent);letter-spacing:.04em;margin-bottom:8px;padding-right:70px}
+.copyblock pre{margin:0;white-space:pre-wrap;word-break:break-word;font-family:inherit;font-size:13.5px;line-height:1.85;color:var(--ink2)}
+.copyblock .cb{position:absolute;right:14px;top:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink2);font-size:12px;padding:4px 10px;border-radius:8px;cursor:pointer}
+.copyblock .cb:hover{border-color:var(--accent);color:var(--accent)}
+.copyblock .cb.done{background:var(--accent);border-color:var(--accent);color:#fff}
+.qa{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:760px){.qa{grid-template-columns:1fr}}
+.qaitem{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:13px;color:var(--ink2)}
+.qaitem .q{color:var(--ink);font-weight:600;margin-bottom:4px}
+.qaitem .a::before{content:"回：";color:var(--accent);font-weight:700}
+
+ul.list{margin:0;padding-left:18px;color:var(--ink2);font-size:13.5px}
+ul.list li{margin-bottom:5px}
+ul.list li::marker{color:var(--accent)}
+footer{text-align:center;color:var(--ink3);font-size:12px;padding:36px 20px 50px;line-height:1.9}
+#toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,16px);background:var(--ink);color:var(--bg);font-size:13px;padding:8px 16px;border-radius:99px;opacity:0;pointer-events:none;transition:.22s;z-index:99}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body class="locked">
+
+<div id="gate" role="dialog" aria-modal="true" aria-label="访问验证">
+  <div class="gate-card" id="gateCard">
+    <div class="gate-icon" aria-hidden="true">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="4.5" y="10.5" width="15" height="10" rx="2.5"></rect>
+        <path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7"></path>
+        <circle cx="12" cy="15.6" r="1.3" fill="currentColor" stroke="none"></circle>
+      </svg>
+    </div>
+    <h2>深圳初高中数学 · 选题作战板</h2>
+    <p>内部运营资料 · 请输入访问密码</p>
+    <form class="gate-form" id="gateForm" autocomplete="off">
+      <input id="gatePw" type="password" inputmode="numeric" placeholder="访问密码" maxlength="12" autocomplete="off">
+      <button class="btn" type="submit">进入</button>
+    </form>
+    <div class="gate-err" id="gateErr" role="alert"></div>
+  </div>
+</div>
+
+<header class="topbar">
+  <div class="tb-inner">
+    <a class="brand" href="topics.html">SZ·MATH <span>选题作战板</span></a>
+    <div class="tb-right">
+      <a class="tb-link" href="topics.html#topics">← 返回 20 期选题</a>
+      <a class="tb-link" href="#copy">发布文案</a>
+      <a class="tb-link" href="#ops">发布与合规</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero wrap">
+    <div class="tags">
+      <span class="tag green">第 08 期</span>
+      <span class="tag blue">考试节点</span>
+      <span class="tag ghost">初一</span>
+      <span class="tag ghost">面向学生</span>
+      <span class="tag ghost">图文 · 8 页</span>
+      <span class="tag amber">P0</span>
+      <span class="tag ghost">成品已出 · 2026-12-18</span>
+    </div>
+    <h1>期末前两周，初一数学只做 3 件事</h1>
+    <p class="lead">8 张成图（1080×1440，2 倍图 2160×2880）+ 发布文案。视觉为「宣纸 + 黛青 + 朱砂」新主题，标题字体方正舒体。点击图片看原图，或直接下载。</p>
+    <div class="actions">
+      <a class="btn" href="assets/topics/08/cards.zip" download>打包下载（ZIP · 8 张 PNG）</a>
+      <button class="btn ghost" id="copyBody">复制正文</button>
+      <a class="btn ghost" href="assets/topics/08/copy.md" download>下载文案（MD）</a>
+      <a class="btn ghost" href="topics.html#topics">返回选题作战板</a>
+    </div>
+    <div class="callout"><b>发布窗口：1 月 8 日前后（期末前两周）。</b>深圳 2025–2026 校历：义务教育期末 1 月 25–31 日，不得早于 1 月 22 日；多校 1 月 22–24 日，以学校通知为准。今天（12-18）距期末约 5 周，现在发“前两周”偏早。</div>
+  </section>
+
+  <section class="blk wrap" id="cards">
+    <div class="sec-head"><span class="sec-no">01</span><h2>图卡（按 01 → 08 顺序上传）</h2></div>
+    <p class="sec-note">点缩略图看 2 倍原图（新窗口）。发布时按编号顺序上传即可。</p>
+    <div class="cards" id="grid"></div>
+  </section>
+
+  <section class="blk wrap" id="copy">
+    <div class="sec-head"><span class="sec-no">02</span><h2>发布文案（可直接复制）</h2></div>
+    <p class="sec-note">标题三选一；正文里带话题标签；置顶评论配合第 06 张「十四天清单」图发出并置顶。</p>
+
+    <div class="copyblock">
+      <div class="k">标题 · 三选一</div>
+      <button class="cb" data-copy="sel">复制</button>
+      <pre id="sel">主：期末前两周，初一数学只做这 3 件事
+备 1：期末前两周，数学别刷新题了
+备 2：初一期末｜最后 14 天，只做这 3 件事（附清单）</pre>
+    </div>
+
+    <div class="copyblock">
+      <div class="k">正文（含标签）</div>
+      <button class="cb" data-copy="#txt-body">复制</button>
+      <pre id="txt-body">带过十二届初三，也一直带着初一的孩子。每年到这个时候，家长问得最多的一句是：老师，还能再刷点什么？
+
+我一般不建议。最后两周，缺的不是新题，是把会做的题做对。
+
+就三件事，每天四十五分钟：
+
+一是错题回炉。这学期的卷子翻出来，只圈三类错题：算错的、概念没想明白的、当时完全没思路的。盖住答案重做，做错了就在旁边写一句：我卡在哪。
+
+二是限时套卷。一周两到三套，按学校考试时间来，通常是九十分钟。卡住两分钟就跳，压轴最后一问先放一放。做完先对答案，错的抄进错题里。
+
+三是公式默写。有理数的运算、整式、一元一次方程、线段和角，把要考又容易混的抄成二十条，每天遮住默十分钟，写错的第二天先默。
+
+十四天怎么排，我做了一张表，放在置顶评论里，直接存图。
+
+孩子几年级、最近大概什么分数段，评论区说一声，我按年级讲先抓哪块。
+
+#深圳初中 #初一数学 #期末复习 #初中数学 #深圳中考</pre>
+    </div>
+
+    <div class="copyblock">
+      <div class="k">置顶评论（先发第 06 张清单图，再发这段文字并置顶）</div>
+      <button class="cb" data-copy>复制</button>
+      <pre>十四天的清单在上一张图里，直接存图就行，不用私信。做套卷的那天，回炉减半；学校考试时间不一样的，按学校的来。孩子几年级可以留一下，我按年级说先抓哪块。</pre>
+    </div>
+
+    <div class="sec-head" style="margin-top:22px"><span class="sec-no">03</span><h2>预埋评论 &amp; 回复</h2></div>
+    <p class="sec-note" style="margin-bottom:12px">自己或找朋友发，发布后 30 分钟内铺好；回复照抄即可。</p>
+    <div class="qa">
+      <div class="qaitem"><div class="q">问：有没有初二的？</div><div class="a">初二的按这套改两处，过两天出。</div></div>
+      <div class="qaitem"><div class="q">问：我们学校 1 月 23 号就考了，来得及吗？</div><div class="a">来得及，就按 14 天来，最后两天别加量。</div></div>
+      <div class="qaitem"><div class="q">问：错题太多翻不完怎么办？</div><div class="a">只翻这学期的卷子和作业本，每张挑三道，别全翻。</div></div>
+      <div class="qaitem"><div class="q">问：孩子基础差，套卷做不完怎么办？</div><div class="a">做不完就不做完，掐表到点停，跳过的题抄进错题里，比硬做完有用。</div></div>
+    </div>
+  </section>
+
+  <section class="blk wrap" id="ops">
+    <div class="sec-head"><span class="sec-no">04</span><h2>发布后 48 小时 &amp; 合规自查</h2></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px" class="qa">
+      <div class="copyblock" style="margin:0">
+        <div class="k">发布节奏</div>
+        <ul class="list">
+          <li>发布时间：周三/周四 20:00–21:30，或周日 20:00 前后</li>
+          <li>发后 30 分钟：发图评 + 置顶 + 回完前 10 条评论</li>
+          <li>1 小时内保持在线，回复“没有初一版”“来不及”等高频问题</li>
+          <li>第 3 天看三个数：收藏率、评论「期末」条数、新增关注</li>
+          <li>收藏率好、评论在问某个年级 → 一周内出该年级 14 天版</li>
+        </ul>
+      </div>
+      <div class="copyblock" style="margin:0">
+        <div class="k">合规自查（逐条过）</div>
+        <ul class="list">
+          <li>无「提分 / 保分 / 押题 / 必考 / 最」</li>
+          <li>期末日期用「按校历……以学校通知为准」口径</li>
+          <li>无微信 / 二维码 / 电话 / 报名 / 名额 / 价格 / 机构名</li>
+          <li>资料只放评论区置顶图，不做私信导流</li>
+          <li>图卡内无学生姓名、照片、成绩单；无绝对化用语</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  深圳初高中数学 · 小红书选题作战板 · 第 08 期成品页<br>
+  图卡 1080×1440（2 倍图 2160×2880）· 视觉：宣纸 / 黛青 / 朱砂 · 标题字体：方正舒体
+</footer>
+
+<div id="toast"></div>
+
+<script>
+/* gate */
+(function(){
+  const KEY="szxhs_gate_v1", PW_HASH=2088581436;
+  const hash=s=>{let h=5381;for(const c of s)h=(((h<<5)+h)+c.codePointAt(0))>>>0;return h;};
+  const gate=document.getElementById("gate"), card=document.getElementById("gateCard"),
+        input=document.getElementById("gatePw"), err=document.getElementById("gateErr");
+  const unlock=()=>{gate.style.display="none";document.body.classList.remove("locked");};
+  let ok=false; try{ ok=localStorage.getItem(KEY)==="ok"; }catch(e){}
+  if(ok){ unlock(); return; }
+  setTimeout(()=>{ try{ input.focus(); }catch(e){} }, 60);
+  document.getElementById("gateForm").addEventListener("submit",ev=>{
+    ev.preventDefault();
+    if(hash(input.value.trim())===PW_HASH){ try{localStorage.setItem(KEY,"ok");}catch(e){} err.textContent=""; unlock(); }
+    else { err.textContent="密码不对，再试一次"; card.classList.remove("shake"); void card.offsetWidth; card.classList.add("shake"); input.select(); }
+  });
+  input.addEventListener("input",()=>{ err.textContent=""; });
+})();
+
+/* cards */
+const CARDS=[
+ ["01","封面","封面：期末前两周 · 数学只做 3 件事"],
+ ["02","最后两周，别开新战场","序 · 为什么只做三件事"],
+ ["03","壹 · 错题回炉","只重做错过的题"],
+ ["04","贰 · 限时套卷","掐着表，做一套"],
+ ["05","叁 · 公式默写","每天十分钟，默二十条"],
+ ["06","肆 · 十四天清单","14 天清单（置顶评论用这张）"],
+ ["07","伍 · 这三件事别做","三个别做"],
+ ["08","评论区回：期末","收尾 · 评论钩子"]
+];
+document.getElementById("grid").innerHTML=CARDS.map(([n,t,d])=>`
+  <div class="card">
+    <a class="shot" href="assets/topics/08/${n}.png" target="_blank" rel="noopener"><img loading="lazy" src="assets/topics/08/preview/${n}.jpg" alt="${d}"></a>
+    <div class="meta"><b>${n} · ${t}</b><a href="assets/topics/08/${n}.png" download="${n}.png">下载</a></div>
+  </div>`).join("");
+
+/* copy */
+const toastEl=document.getElementById("toast"); let tt;
+function toast(m){ toastEl.textContent=m; toastEl.classList.add("show"); clearTimeout(tt); tt=setTimeout(()=>toastEl.classList.remove("show"),1500); }
+function copyText(t,btn){
+  const done=()=>{ if(btn){const o=btn.textContent;btn.textContent="已复制 ✓";btn.classList.add("done");setTimeout(()=>{btn.textContent=o;btn.classList.remove("done");},1400);} toast("已复制到剪贴板"); };
+  const fb=()=>{ const ta=document.createElement("textarea"); ta.value=t; ta.style.position="fixed"; ta.style.opacity="0"; document.body.appendChild(ta); ta.select(); try{document.execCommand("copy");}catch(e){} document.body.removeChild(ta); done(); };
+  if(navigator.clipboard && window.isSecureContext){ navigator.clipboard.writeText(t).then(done).catch(fb); } else fb();
+}
+document.addEventListener("click",e=>{
+  const b=e.target.closest(".cb");
+  if(b){ const sel=b.dataset.copy; const src=sel==="sel" ? document.getElementById("sel") : (sel?document.querySelector(sel):b.parentElement.querySelector("pre")); copyText(src.innerText,b); return; }
+  if(e.target.id==="copyBody"){ copyText(document.getElementById("txt-body").innerText, e.target); }
+});
+</script>
+</body>
+</html>
