@@ -100,6 +100,8 @@ section.blk{padding-top:46px;padding-bottom:8px}
 .pcard .pk{font-size:11.5px;font-weight:800;letter-spacing:.08em;color:var(--accent)}
 .pcard h3{font-size:15px;margin:0;line-height:1.45}
 .pcard .big{font-size:24px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.pcard.wide{grid-column:span 2}
+@media(max-width:640px){.pcard.wide{grid-column:auto}}
 .pcard p{font-size:13px;color:var(--ink2);margin:0}
 .pcard .src{font-size:11.5px;color:var(--ink3);margin-top:auto}
 .callout{border-left:3px solid var(--amber);background:var(--amber-soft);color:var(--ink2);font-size:13px;padding:10px 14px;border-radius:0 10px 10px 0;margin-top:14px}
@@ -305,7 +307,7 @@ footer{text-align:center;color:var(--ink3);font-size:12px;padding:38px 20px 50px
         <p>体育 4/13–30 · 英语听说 5/16–17 · 理化实验 5/23–24 · 志愿填报 5/23–6/1。</p>
         <span class="src">来源：深圳市教育局 2026 中招通知</span>
       </div>
-      <div class="pcard" style="grid-column:span 2">
+      <div class="pcard wide">
         <span class="pk">高三参考 · 深一模</span>
         <div class="big">150 分 · 8 单 + 3 多 + 3 填 + 5 解</div>
         <h3>据公开快评：基础题约占七成，第 19 题压轴区分度大，计算量加大</h3>
