@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>深圳初高中数学 · 小红书 20 期选题作战板</title>
+<style>
+:root{
+  --bg:#f5f2ea; --panel:#fdfbf7; --card:#ffffff;
+  --ink:#16211d; --ink2:#46514c; --ink3:#8b948e;
+  --line:#e3dfd4; --line2:#efecE3;
+  --accent:#0f6b5c; --accent-ink:#0a4b41; --soft:#e7f2ef;
+  --amber:#b9772a; --amber-soft:#faf0e1;
+  --red:#a8452b; --red-soft:#f9eae5;
+  --blue:#2f5f96; --blue-soft:#e8eef7;
+  --violet:#6a4a9c; --violet-soft:#efeaf8;
+  --rose:#b03a67; --rose-soft:#fae8ef;
+  --shadow:0 1px 2px rgba(22,33,29,.04), 0 8px 24px -18px rgba(22,33,29,.35);
+  --radius:14px;
+}
+[data-theme="dark"]{
+  --bg:#0e1412; --panel:#141c19; --card:#18221f;
+  --ink:#e9f0ea; --ink2:#aab6af; --ink3:#74827a;
+  --line:#293632; --line2:#1e2a26;
+  --accent:#4fc9ac; --accent-ink:#8fe0cb; --soft:#123129;
+  --amber:#e0a45a; --amber-soft:#2e2416;
+  --red:#e0896b; --red-soft:#331c15;
+  --blue:#7aa8de; --blue-soft:#16233a;
+  --violet:#b49ce0; --violet-soft:#231b33;
+  --rose:#e58bb0; --rose-soft:#2f1722;
+  --shadow:0 1px 2px rgba(0,0,0,.3), 0 10px 28px -18px rgba(0,0,0,.8);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:78px}
+body{
+  margin:0;color:var(--ink);line-height:1.7;
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;
+  -webkit-font-smoothing:antialiased;
+  background:
+    radial-gradient(1100px 520px at 92% -8%, rgba(15,107,92,.10), transparent 60%),
+    radial-gradient(900px 480px at -10% 30%, rgba(185,119,42,.07), transparent 60%),
+    var(--bg);
+}
+a{color:var(--accent);text-underline-offset:3px}
+button{font-family:inherit}
+
+/* topbar */
+.topbar{position:sticky;top:0;z-index:50;backdrop-filter:blur(10px);background:color-mix(in srgb, var(--bg) 82%, transparent);border-bottom:1px solid var(--line)}
+.tb-inner{max-width:1120px;margin:0 auto;padding:11px 20px;display:flex;align-items:center;gap:18px}
+.brand{font-weight:800;letter-spacing:.02em;color:var(--ink);text-decoration:none;font-size:14px;white-space:nowrap}
+.brand span{font-weight:500;color:var(--ink3);margin-left:4px}
+.nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1}
+.nav::-webkit-scrollbar{display:none}
+.nav a{color:var(--ink2);text-decoration:none;font-size:13px;padding:6px 10px;border-radius:8px;white-space:nowrap}
+.nav a:hover{background:var(--soft);color:var(--accent)}
+.tb-actions{display:flex;gap:8px;align-items:center}
+.icon-btn{border:1px solid var(--line);background:var(--card);color:var(--ink2);border-radius:9px;padding:6px 11px;font-size:12.5px;cursor:pointer}
+.icon-btn:hover{border-color:var(--accent);color:var(--accent)}
+
+/* layout */
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+section.blk{padding:46px 0 8px}
+.sec-head{display:flex;align-items:baseline;gap:12px;margin-bottom:6px;flex-wrap:wrap}
+.sec-no{font-size:12px;font-weight:800;letter-spacing:.12em;color:var(--accent)}
+.sec-head h2{font-size:22px;margin:0;font-weight:700;letter-spacing:-.01em}
+.sec-note{color:var(--ink2);font-size:13.5px;margin:4px 0 20px;max-width:760px}
+
+/* hero */
+.hero{padding:58px 0 14px}
+.hero-tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.hero-tag{font-size:12px;padding:4px 10px;border-radius:999px;background:var(--soft);color:var(--accent-ink);font-weight:600}
+.hero-tag.ghost{background:transparent;border:1px solid var(--line);color:var(--ink2);font-weight:500}
+.hero h1{font-size:clamp(28px,4.6vw,46px);line-height:1.22;margin:0 0 14px;font-weight:800;letter-spacing:-.02em}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero-sub{color:var(--ink2);font-size:15px;max-width:720px;margin:0 0 22px}
+.hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:22px 0 20px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;box-shadow:var(--shadow)}
+.stat b{display:block;font-size:26px;line-height:1.1;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.stat small{color:var(--ink3);font-size:12px}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap}
+.btn{border:none;background:var(--accent);color:#fff;font-size:13.5px;padding:9px 16px;border-radius:10px;cursor:pointer;font-weight:600}
+.btn:hover{filter:brightness(1.07)}
+[data-theme="dark"] .btn{color:#06201a}
+.btn.ghost{background:var(--card);border:1px solid var(--line);color:var(--ink2);font-weight:500}
+.btn.ghost:hover{border-color:var(--accent);color:var(--accent)}
+.btn.done{background:var(--accent);color:#fff}
+
+/* generic card */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.grid{display:grid;gap:14px}
+.g4{grid-template-columns:repeat(4,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+@media(max-width:900px){.g4{grid-template-columns:1fr 1fr}.g3{grid-template-columns:1fr}}
+@media(max-width:640px){.g4,.g2{grid-template-columns:1fr}}
+
+/* policy cards */
+.pcard{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:8px}
+.pcard .pk{font-size:11.5px;font-weight:800;letter-spacing:.08em;color:var(--accent)}
+.pcard h3{font-size:15px;margin:0;line-height:1.45}
+.pcard .big{font-size:24px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.pcard p{font-size:13px;color:var(--ink2);margin:0}
+.pcard .src{font-size:11.5px;color:var(--ink3);margin-top:auto}
+.callout{border-left:3px solid var(--amber);background:var(--amber-soft);color:var(--ink2);font-size:13px;padding:10px 14px;border-radius:0 10px 10px 0;margin-top:14px}
+.callout b{color:var(--ink)}
+
+/* filters */
+.toolbar{display:flex;gap:10px;align-items:center;margin:0 0 12px;flex-wrap:wrap}
+.search{flex:1;min-width:220px;position:relative}
+.search input{width:100%;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:9px 12px 9px 34px;font-size:13.5px;color:var(--ink);outline:none;font-family:inherit}
+.search input:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb, var(--accent) 12%, transparent)}
+.search::before{content:"⌕";position:absolute;left:12px;top:7px;color:var(--ink3);font-size:15px}
+.count{font-size:12.5px;color:var(--ink3);white-space:nowrap}
+.filters{display:flex;flex-direction:column;gap:8px;margin-bottom:14px}
+.frow{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.flabel{font-size:11.5px;color:var(--ink3);width:38px;flex:none;font-weight:600}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--ink2);font-size:12.5px;padding:4px 11px;border-radius:999px;cursor:pointer;transition:.14s;line-height:1.5}
+.chip:hover{border-color:var(--accent);color:var(--accent)}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+[data-theme="dark"] .chip.on{color:#06201a}
+.mini-btn{border:1px solid var(--line);background:transparent;color:var(--ink2);font-size:12px;padding:4px 10px;border-radius:99px;cursor:pointer}
+.mini-btn:hover{border-color:var(--accent);color:var(--accent)}
+
+.progress-row{display:flex;align-items:center;gap:12px;margin:0 0 16px;font-size:12.5px;color:var(--ink2)}
+.bar{flex:1;height:7px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),#59c0a6);border-radius:99px;transition:width .3s}
+.pub-count{font-variant-numeric:tabular-nums;font-weight:700;color:var(--accent)}
+
+/* topic cards */
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+@media(max-width:860px){.cards{grid-template-columns:1fr}}
+.tcard{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 16px 14px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:9px;transition:transform .15s, border-color .15s, opacity .2s}
+.tcard:hover{transform:translateY(-2px);border-color:color-mix(in srgb, var(--accent) 45%, var(--line))}
+.tcard.published{opacity:.62}
+.tcard.published .ttl{text-decoration:line-through;text-decoration-color:var(--ink3)}
+.tc-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.tc-id{font-size:11.5px;font-weight:800;color:var(--ink3);font-variant-numeric:tabular-nums;margin-right:2px}
+.pill{font-size:11px;padding:1.5px 7px;border-radius:6px;font-weight:600;white-space:nowrap}
+.pill.blue{background:var(--blue-soft);color:var(--blue)}
+.pill.amber{background:var(--amber-soft);color:var(--amber)}
+.pill.green{background:var(--soft);color:var(--accent-ink)}
+.pill.violet{background:var(--violet-soft);color:var(--violet)}
+.pill.rose{background:var(--rose-soft);color:var(--rose)}
+.pill.ghost{background:transparent;border:1px solid var(--line);color:var(--ink2);font-weight:500}
+.pill.pr{background:var(--ink);color:var(--card);font-weight:700}
+.ttl{font-size:16.5px;line-height:1.45;margin:0;font-weight:700;letter-spacing:-.01em}
+.talt{font-size:12px;color:var(--ink3);margin:-3px 0 0}
+.tmeta{display:flex;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--ink2)}
+.tmeta span b{font-weight:600;color:var(--ink3);font-weight:500;margin-right:2px}
+.tpts{margin:0;padding:0 0 0 2px;list-style:none;display:flex;flex-direction:column;gap:3px}
+.tpts li{font-size:13px;color:var(--ink2);padding-left:14px;position:relative;line-height:1.55}
+.tpts li::before{content:"";position:absolute;left:2px;top:9px;width:5px;height:5px;border-radius:50%;background:var(--accent);opacity:.65}
+.thook{font-size:12.5px;background:var(--soft);color:var(--accent-ink);border-radius:9px;padding:8px 11px;line-height:1.55}
+.thook b{font-weight:700;margin-right:4px}
+.tfoot{display:flex;align-items:center;gap:10px;margin-top:4px;padding-top:10px;border-top:1px dashed var(--line);flex-wrap:wrap}
+.tfoot .why{font-size:11.5px;color:var(--ink3);flex:1;min-width:150px}
+.tfoot .asset{font-size:11.5px;color:var(--ink3)}
+.copy-btn{border:1px solid var(--line);background:var(--panel);color:var(--ink2);font-size:12px;padding:4px 10px;border-radius:8px;cursor:pointer;white-space:nowrap}
+.copy-btn:hover{border-color:var(--accent);color:var(--accent)}
+.copy-btn.done{background:var(--accent);border-color:var(--accent);color:#fff}
+.pub-label{font-size:12px;color:var(--ink3);display:flex;align-items:center;gap:4px;cursor:pointer;user-select:none}
+.pub-label input{accent-color:var(--accent);margin:0}
+.empty{grid-column:1/-1;text-align:center;color:var(--ink3);padding:40px 0;font-size:13.5px}
+
+/* tables */
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:var(--card);box-shadow:var(--shadow)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;font-size:11.5px;color:var(--ink3);font-weight:700;letter-spacing:.04em;padding:11px 14px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:11px 14px;border-bottom:1px solid var(--line2);vertical-align:top;color:var(--ink2)}
+tr:last-child td{border-bottom:none}
+td b,td strong{color:var(--ink)}
+td .id{display:inline-block;font-size:11.5px;font-weight:700;background:var(--soft);color:var(--accent-ink);border-radius:6px;padding:0 6px;margin:1px 3px 1px 0;font-variant-numeric:tabular-nums}
+td small{color:var(--ink3);display:block;font-size:12px;margin-top:2px}
+
+/* matrix bars */
+.bars{display:flex;flex-direction:column;gap:10px}
+.brow{display:grid;grid-template-columns:78px 1fr 44px;align-items:center;gap:10px}
+.brow .bl{font-size:12.5px;color:var(--ink2)}
+.brow .track{height:22px;border-radius:7px;background:var(--line2);overflow:hidden}
+.brow .fill{height:100%;border-radius:7px;display:flex;align-items:center;padding-left:8px;font-size:11px;color:#fff;font-weight:700;min-width:26px}
+.brow .bv{font-size:12.5px;color:var(--ink3);text-align:right;font-variant-numeric:tabular-nums}
+
+/* formula & script */
+.fitem{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--panel);margin-bottom:8px}
+.fitem .fno{font-size:12px;font-weight:800;color:var(--accent);margin-top:2px;width:18px;flex:none}
+.fitem .fb{flex:1}
+.fitem .fname{font-size:13px;font-weight:700;color:var(--ink)}
+.fitem .fex{font-size:13px;color:var(--ink2);margin-top:2px}
+.fitem .ftpl{font-size:12px;color:var(--ink3);margin-top:4px;font-family:ui-monospace,Consolas,monospace}
+.fitem .copy-btn{flex:none;margin-top:2px}
+
+/* compliance */
+.checklist{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+@media(max-width:780px){.checklist{grid-template-columns:1fr}}
+.ci{display:flex;gap:9px;align-items:flex-start;background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:10px 13px;font-size:13px;color:var(--ink2)}
+.ci .n{flex:none;font-size:11px;font-weight:800;color:var(--red);background:var(--red-soft);border-radius:6px;padding:1px 6px;margin-top:2px}
+.ci b{color:var(--ink)}
+
+/* sop + kpi */
+.kpi input{width:100%;border:1px solid var(--line);border-radius:8px;padding:5px 7px;font-size:12.5px;background:var(--panel);color:var(--ink);font-family:inherit;outline:none}
+.kpi input:focus{border-color:var(--accent)}
+.kpi td{padding:8px 10px}
+
+/* sources */
+.src-list{display:flex;flex-direction:column;gap:7px;font-size:13px}
+.src-list a{word-break:break-all}
+.footnote{font-size:12px;color:var(--ink3);margin-top:18px;line-height:1.9}
+footer{text-align:center;color:var(--ink3);font-size:12px;padding:38px 20px 50px;line-height:1.9}
+
+/* toast */
+#toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,16px);background:var(--ink);color:var(--bg);font-size:13px;padding:8px 16px;border-radius:99px;opacity:0;pointer-events:none;transition:.22s;z-index:99}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media print{
+  .topbar,.toolbar,.filters,.hero-actions,.copy-btn,.mini-btn,#toast,.progress-row{display:none !important}
+  body{background:#fff}
+  .tcard,.card,.pcard,.tbl-wrap{box-shadow:none}
+  .tcard{break-inside:avoid}
+  .cards{grid-template-columns:1fr 1fr}
+}
+@media(max-width:640px){
+  .tb-inner{padding:9px 14px;gap:10px}
+  .brand span{display:none}
+  .wrap{padding:0 14px}
+  .hero{padding:38px 0 8px}
+  .hero-stats{grid-template-columns:1fr 1fr}
+  section.blk{padding:34px 0 4px}
+  .tbl-wrap th,.tbl-wrap td{padding:9px 10px}
+}
+</style>
+</head>
+<body id="top">
+
+<header class="topbar">
+  <div class="tb-inner">
+    <a class="brand" href="#top">SZ·MATH <span>选题作战板</span></a>
+    <nav class="nav">
+      <a href="#policy">口径</a>
+      <a href="#topics">20 期选题</a>
+      <a href="#matrix">矩阵</a>
+      <a href="#calendar">排期</a>
+      <a href="#formula">标题公式</a>
+      <a href="#script">话术</a>
+      <a href="#compliance">合规</a>
+      <a href="#sop">30 天启动</a>
+      <a href="#asset">资产</a>
+      <a href="#source">来源</a>
+    </nav>
+    <div class="tb-actions">
+      <button class="icon-btn" id="themeBtn" title="切换深浅色">深色</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero wrap">
+    <div class="hero-tags">
+      <span class="hero-tag">深圳 · 初高中数学</span>
+      <span class="hero-tag ghost">2026 新中考口径</span>
+      <span class="hero-tag ghost">12 年一线 / 12 届初三 / 7 年+ 高三</span>
+    </div>
+    <h1>深圳初高中数学<br><em>小红书 20 期选题作战板</em></h1>
+    <p class="hero-sub">基于真实履历（前头部教培机构数学老师 · 高中数学教师资格证 · 家庭教育指导师）与深圳 2026 新中考政策口径，覆盖政策数据、考试节点、题型干货、家长认知、人设信任五类内容支柱。每条可一键复制、可筛选、可排期、可打勾追踪。</p>
+    <div class="hero-stats" id="heroStats"></div>
+    <div class="hero-actions">
+      <button class="btn" id="copyAll">复制全部 20 期（Markdown）</button>
+      <button class="btn ghost" id="copyTitles">复制标题清单</button>
+      <button class="btn ghost" id="copyTsv">复制表格（直接粘 Excel）</button>
+      <button class="btn ghost" onclick="window.print()">打印 / 存 PDF</button>
+    </div>
+  </section>
+
+  <!-- 01 政策口径 -->
+  <section class="blk wrap" id="policy">
+    <div class="sec-head"><span class="sec-no">01</span><h2>先对齐口径：深圳 2026 新中考</h2></div>
+    <p class="sec-note">以下数字均来自官方文件（见页面底部来源），写进标题前先对照一遍。家长会查，别写错。</p>
+    <div class="grid g3">
+      <div class="pcard">
+        <span class="pk">2026 深圳中考 · 总分</span>
+        <div class="big">630 <small style="font-size:13px;color:var(--ink3);font-weight:500">分</small></div>
+        <h3>语 120 · 数 100 · 英 100 · 理化 140 · 史 70 · 道法 50 · 体育 50</h3>
+        <p>2026 年起总分由 610 调整为 630：理化实验操作 20 分、道法改开卷、体育增过程性评价。</p>
+        <span class="src">来源：深圳市教育局 2026 中招通知 · 深圳政府在线</span>
+      </div>
+      <div class="pcard">
+        <span class="pk">数学单科</span>
+        <div class="big">100 分 · 90 分钟</div>
+        <h3>闭卷笔试 · 市自主命题 · 单科等级 A+ 仅 5%</h3>
+        <p>等级比例：A+ 5%、A 20%、B+ 25%、B 25%、C+ 20%、C 5%。同分比较看单科等级，数学容错极低。</p>
+        <span class="src">来源：深圳市教育局中招通知 · 改革实施意见</span>
+      </div>
+      <div class="pcard">
+        <span class="pk">名额分配（原指标生）</span>
+        <div class="big">降 20 分</div>
+        <h3>控制线 = 该校前三年录取线平均降 20 分</h3>
+        <p>省一级公办普高录取的名额分配生，单科等级须 C+ 以上（含）。数学等级不达标，降 20 分也进不去。</p>
+        <span class="src">来源：深圳市 2026 中招政策 · 南方网</span>
+      </div>
+      <div class="pcard">
+        <span class="pk">2026 中考时间表</span>
+        <div class="big">6 月 26–28 日</div>
+        <h3>文化课笔试三天：语文、数学、英语、理化、历史、道法</h3>
+        <p>体育 4/13–30 · 英语听说 5/16–17 · 理化实验 5/23–24 · 志愿填报 5/23–6/1。</p>
+        <span class="src">来源：深圳市教育局 2026 中招通知</span>
+      </div>
+      <div class="pcard" style="grid-column:span 2">
+        <span class="pk">高三参考 · 深一模</span>
+        <div class="big">150 分 · 8 单 + 3 多 + 3 填 + 5 解</div>
+        <h3>据公开快评：基础题约占七成，第 19 题压轴区分度大，计算量加大</h3>
+        <p>深一模一般在 3 月初（2026 届为 3 月 4–6 日）。此为公开快评整理口径，非官方发布，引用时标注「据公开解析」。</p>
+        <span class="src">来源：2026 深圳一模数学公开快评（搜狐 / 今日头条）</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 选题库 -->
+  <section class="blk wrap" id="topics">
+    <div class="sec-head"><span class="sec-no">02</span><h2>20 期选题库</h2></div>
+    <p class="sec-note">按学段、支柱、面向、形式筛选；点「复制」得到一条 Markdown，点「复制全部」带走整份。已发布的可以打勾，进度存在本机浏览器里。</p>
+    <div class="toolbar">
+      <div class="search"><input id="q" type="text" placeholder="搜标题 / 关键词，如：动点、名额分配、高一"></div>
+      <span class="count" id="count"></span>
+      <button class="mini-btn" id="clearBtn">清空筛选</button>
+    </div>
+    <div class="filters" id="filters"></div>
+    <div class="progress-row">
+      <span>已发布 <span class="pub-count" id="pubCount">0</span> / 20</span>
+      <div class="bar"><i id="pubBar"></i></div>
+      <button class="mini-btn" id="resetPub">重置</button>
+    </div>
+    <div class="cards" id="cards"></div>
+  </section>
+
+  <!-- 03 矩阵 -->
+  <section class="blk wrap" id="matrix">
+    <div class="sec-head"><span class="sec-no">03</span><h2>选题矩阵：五类支柱怎么配的</h2></div>
+    <p class="sec-note">干货负责收藏、家长认知负责评论、政策数据负责转发、节点负责时效流量、人设负责承接关注。第一条置顶帖永远是人设。</p>
+    <div class="grid g2">
+      <div class="card" style="padding:18px 20px">
+        <h3 style="margin:0 0 12px;font-size:14px">内容支柱分布（共 20 期）</h3>
+        <div class="bars" id="pillarBars"></div>
+      </div>
+      <div class="card" style="padding:18px 20px">
+        <h3 style="margin:0 0 12px;font-size:14px">学段覆盖（共 20 期）</h3>
+        <div class="bars" id="stageBars"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 排期 -->
+  <section class="blk wrap" id="calendar">
+    <div class="sec-head"><span class="sec-no">04</span><h2>发布排期：跟着深圳考试日历走</h2></div>
+    <p class="sec-note">当前 12 月 18 日 → 先打期末节点。考试节点前 2 周是流量高峰，考后 1 周是情绪高峰，两个窗口都别错过。</p>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>时间窗口</th><th>深圳节点</th><th>发这几期</th><th>说明</th></tr></thead>
+        <tbody id="calBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 05 标题公式 -->
+  <section class="blk wrap" id="formula">
+    <div class="sec-head"><span class="sec-no">05</span><h2>标题公式：6 个可直接套的模板</h2></div>
+    <p class="sec-note">加地域词（深圳/初一/中考）让本地家长对号入座；加数字让收益可感知；避免「提分 / 保分 / 押题 / 最」。</p>
+    <div id="formulaList"></div>
+  </section>
+
+  <!-- 06 话术 -->
+  <section class="blk wrap" id="script">
+    <div class="sec-head"><span class="sec-no">06</span><h2>评论区 / 私信话术（合规版）</h2></div>
+    <p class="sec-note">公开内容不留微信、不报价、不承诺；资料走评论区置顶或站内私信，成交在线下。</p>
+    <div id="scriptList"></div>
+  </section>
+
+  <!-- 07 合规 -->
+  <section class="blk wrap" id="compliance">
+    <div class="sec-head"><span class="sec-no">07</span><h2>合规红线：发布前逐条打勾</h2></div>
+    <p class="sec-note">平台对学科类内容管得严，这 10 条踩一条就限流。AI 数字人 / 克隆声音内容另需标注。</p>
+    <div class="checklist" id="complianceList"></div>
+  </section>
+
+  <!-- 08 30 天启动 -->
+  <section class="blk wrap" id="sop">
+    <div class="sec-head"><span class="sec-no">08</span><h2>30 天冷启动 SOP + KPI 追踪</h2></div>
+    <p class="sec-note">第一个月只做三件事：把置顶人设立住、把钩子跑通、把数据记下来。KPI 填在格子里会自动存在本机。</p>
+    <div class="grid g2" style="align-items:start">
+      <div class="card" style="padding:18px 20px">
+        <h3 style="margin:0 0 12px;font-size:14px">4 周节奏</h3>
+        <div id="sopList"></div>
+      </div>
+      <div class="tbl-wrap kpi" style="box-shadow:none">
+        <table>
+          <thead><tr><th>周</th><th>发帖数</th><th>最高浏览</th><th>评论数</th><th>新增关注</th><th>钩子回复</th></tr></thead>
+          <tbody id="kpiBody"></tbody>
+        </table>
+        <div style="font-size:11.5px;color:var(--ink3);padding:10px 12px">经验信号：收藏率 &gt; 5%、评论里出现「求资料 / 我也这样」、钩子关键词有回复 → 这条可以做成系列。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 09 资产 -->
+  <section class="blk wrap" id="asset">
+    <div class="sec-head"><span class="sec-no">09</span><h2>素材映射：手里的资产对应哪几期</h2></div>
+    <p class="sec-note">不用每次重新做图：现有图卡、真题集、全景图、家长手册直接对应到选题上。</p>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>已有资产</th><th>对应选题</th><th>怎么用</th></tr></thead>
+        <tbody id="assetBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 10 来源 -->
+  <section class="blk wrap" id="source">
+    <div class="sec-head"><span class="sec-no">10</span><h2>政策来源与说明</h2></div>
+    <div class="src-list card" style="padding:18px 20px">
+      <a href="https://szeb.sz.gov.cn/szszsksbgs/zkcx/zkzz/szs2026nzkzcjwsxc/zcfg/content/post_12803037.html" target="_blank" rel="noopener">深圳市教育局 · 关于做好 2026 年高中阶段学校考试招生工作的通知</a>
+      <a href="https://www.sz.gov.cn/cn/xxgk/zfxxgj/zwdt/content/post_12687796.html" target="_blank" rel="noopener">深圳政府在线 · 深圳 2026 年中考招生政策公布（总分 630）</a>
+      <a href="https://szeb.sz.gov.cn/gkmlpt/content/11/11245/post_11245004.html" target="_blank" rel="noopener">深圳市教育局 · 关于深化高中阶段学校考试招生制度改革的实施意见</a>
+      <a href="https://news.southcn.com/node_17a07e5926/c4a391b9d8.shtml" target="_blank" rel="noopener">南方网 · 中考 1 个科目改为开卷！深圳官方正式发布（含名额分配规则）</a>
+      <a href="https://news.sohu.com/a/992536579_106610" target="_blank" rel="noopener">搜狐 · 2026 深圳一模数学快评（非官方，仅作结构参考）</a>
+      <p class="footnote" style="margin:8px 0 0">政策口径核对日期：2026-12-18。政策类内容发布时请注明「以官方最新发布为准」。本页为内部运营参考，不构成任何效果承诺。</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  SZ·MATH 选题作战板 · 2026-12-18 · 内部运营参考<br>
+  履历口径：12 年一线教学 · 12 届初三 · 7 年+ 高三毕业班 · 前头部教培机构数学老师（小组课 / 讲义编辑）· 高中数学教师资格证 · 家庭教育指导师（高级）
+</footer>
+
+<div id="toast"></div>
+
+<script>
+/* ============ DATA ============ */
+const TOPICS = [
+{id:1,title:"深圳中考数学100分考90分钟，容错到底有多低",alt:"深圳中考数学｜100分90分钟，错5分是什么概念",stage:"初三",pillar:"政策数据",who:"家长",fmt:"图文+口播",pr:"P0",win:"4–5月 / 中考前",
+ pts:["90 分钟 100 分：平均每题不到 2 分钟","单科等级 A+ 只占 5%，错 5 分可能就掉档","对比：语文 120 分给 120 分钟"],
+ hook:"评论区回复「分值」领 2026 深圳中考数学分值·时间表",asset:"四学段图卡 / 初一数学全景图",
+ why:"用官方数字带家长「算账」，代入感强、收藏率高"},
+
+{id:2,title:"2026 深圳新中考第一年：总分 630，数学更难混了",alt:"深圳新中考 630 分怎么构成？一张图看懂",stage:"初三",pillar:"政策数据",who:"家长",fmt:"口播",pr:"P0",win:"12–1月 / 4–5月",
+ pts:["630 = 语120 + 数100 + 英100 + 理化140 + 史70 + 道法50 + 体育50","理化实验涨到 20 分、道法开卷，数学不变","单科等级用于同分比较：数学 A+ 更值钱"],
+ hook:"关注「深圳新中考」系列，评论区问「哪科最想知道」",asset:"四学段图卡",
+ why:"改革第一年信息差最大，家长会主动搜索"},
+
+{id:3,title:"深圳名额分配降 20 分录取，数学单科是硬门槛",alt:"深圳名额分配：降 20 分，但数学等级不够也不行",stage:"初三",pillar:"政策数据",who:"家长",fmt:"图文",pr:"P0",win:"5月志愿填报前",
+ pts:["控制线 = 该校前三年录取线平均降 20 分","省一级公办普高名额分配生：单科等级须 C+ 以上","数学等级卡住，降 20 分也进不去"],
+ hook:"收藏转给同班家长；评论区问「孩子在哪个区」",asset:"政策卡（自制）",
+ why:"政策细节硬、可查证，收藏与转发双高"},
+
+{id:4,title:"深圳「四大」和普通高中，孩子数学差在哪",alt:"同样是深圳高中生，数学的差距从哪拉开",stage:"高中",pillar:"家长认知",who:"家长+学生",fmt:"口播",pr:"P1",win:"全年 / 3–5月",
+ pts:["课堂节奏：一遍过 vs 反复讲","题目理解：抽象化 vs 套步骤","错题处理：找规律 vs 改答案"],
+ hook:"评论区说孩子学校 + 年级，我回一句「先补哪块」",asset:"高中数学知识网络图卡",
+ why:"本地名校话题自带流量；不排名、不编升学率"},
+
+{id:5,title:"深圳初三模考后，数学丢分基本在这三处",alt:"模考数学又掉分？问题多半在这 3 个地方",stage:"初三",pillar:"考试节点",who:"学生",fmt:"板书视频",pr:"P0",win:"模考后 1–2 周（3–5月）",
+ pts:["审题：条件没读完就动笔","计算：跳步、符号丢分","取舍：压轴最后一问硬磕，前面白丢"],
+ hook:"评论区发「模考卷 + 年级」，抽 3 张免费拆卷",asset:"期末真题集（方法通用）",
+ why:"模考后是家长对照答案、最焦虑的窗口"},
+
+{id:6,title:"新高一第一次期中考，数学为什么集体掉分",alt:"高一第一次期中考，数学掉分不是孩子变笨了",stage:"高一",pillar:"考试节点",who:"学生+家长",fmt:"板书视频",pr:"P0",win:"10–11月 / 期中后",
+ pts:["初中「套步骤」思维突然失效","集合、不等式、函数抽象度跳级","课堂从「讲三遍」变成「一遍过」"],
+ hook:"评论区回「衔接」领《初高衔接断层图》",asset:"高中数学知识网络图卡 / 高一上 12 张",
+ why:"高一家长落差大，「高一数学听不懂」搜索稳定"},
+
+{id:7,title:"小学 95 的孩子，初一第一次期中考为啥只考 70 多",alt:"初一数学第一次滑坡，往往不是粗心",stage:"初一",pillar:"家长认知",who:"家长",fmt:"口播",pr:"P0",win:"11月期中后 / 9–10月",
+ pts:["负数、绝对值：新概念直接上强度","整式与方程：过程分比答案重要","小学靠算得快，初中靠写得对"],
+ hook:"评论区说说孩子分数段，我回一句卡在哪",asset:"初一数学全景图 / 初一上 12 张图卡",
+ why:"「小学学霸滑坡」是初一家长最大公约数焦虑"},
+
+{id:8,title:"期末前两周，深圳初中数学只做这 3 件事",alt:"期末只剩 14 天，数学别乱刷了",stage:"初中",pillar:"考试节点",who:"学生",fmt:"图文",pr:"P0",win:"1月 / 6月 期末前",
+ pts:["错题回炉：只重做错过的题","限时套卷：按考试时长掐表","公式定理卡：每天 10 分钟默写"],
+ hook:"收藏 + 评论区回「期末」领 14 天清单",asset:"初一上期末真题集",
+ why:"时间敏感 + 立刻能照做，收藏率最高的一类"},
+
+{id:9,title:"深圳初一压轴动点题，其实只有 3 个套路",alt:"初一数学压轴动点：难在分类，不在计算",stage:"初一",pillar:"题型干货",who:"学生",fmt:"板书视频",pr:"P0",win:"全年 / 期末前",
+ pts:["设时间 t，用 t 表示动点位置","按相遇前 / 相遇后分类讨论","解出 t 后检验取值范围"],
+ hook:"评论区回「动点」领 6 道深圳同型题",asset:"初一上期末真题集 / 初一图卡",
+ why:"初一上最难压轴，家长会主动转给孩子"},
+
+{id:10,title:"初二几何卡住，多半是这 4 个「信号词」没看出来",alt:"辅助线不是乱画：看到什么，就连什么线",stage:"初二",pillar:"题型干货",who:"学生",fmt:"板书视频",pr:"P1",win:"10–12月（全等 / 轴对称）",
+ pts:["角平分线 → 向两边作垂线","中点 → 倍长中线 / 构造中位线","垂直平分线 → 连两端；等腰 → 三线合一"],
+ hook:"收藏，做题时拿出来对照",asset:"初二上 12 张图卡",
+ why:"几何辅助线是初二最大分化点，实用 → 收藏"},
+
+{id:11,title:"深圳中考二次函数，孩子总栽在对称轴上",alt:"二次函数区间最值：先看对称轴在哪",stage:"初三",pillar:"题型干货",who:"学生",fmt:"板书视频",pr:"P1",win:"11–12月 / 3–4月一轮复习",
+ pts:["区间最值：先判断对称轴是否在区间内","开口方向决定最大还是最小","含参问题：按对称轴位置分三种情况"],
+ hook:"评论区报年级，领「二次函数压轴 10 题」",asset:"初三图卡 / 期末真题集",
+ why:"中考压轴常客，家长认「压轴」两个字"},
+
+{id:12,title:"高一函数一开始掉队，问题就在定义域这一步",alt:"高一函数：先定域，再化简，别上来就变形",stage:"高一",pillar:"题型干货",who:"学生",fmt:"板书视频",pr:"P1",win:"9–11月",
+ pts:["定义域优先：先定范围再化简","复合函数：内层值域是外层定义域","单调性证明：老老实实用定义"],
+ hook:"评论区回「函数」领《高一函数图卡》",asset:"高一上 12 张 / 高中数学知识网络图卡",
+ why:"高一上函数是最大断层，搜索热度稳"},
+
+{id:13,title:"深一模 150 分卷，丢分反而在中档题",alt:"深一模数学：七成是基础题，为什么还是拿不到",stage:"高三",pillar:"考试节点",who:"学生+家长",fmt:"口播",pr:"P1",win:"3月初 深一模后",
+ pts:["结构：8 单选 + 3 多选 + 3 填空 + 5 解答","据公开快评：基础题约占七成，中档题定档次","第 19 题量力而行，别让压轴吃掉前面时间"],
+ hook:"关注，3 月深一模后第一时间发拆卷",asset:"高中数学知识网络 15 图 / 高二上 12 张",
+ why:"节点 + 本地名校卷，高三党必看（快评口径，非官方）"},
+
+{id:14,title:"孩子「听得懂、一做就错」，问题出在哪",alt:"听懂 ≠ 会做：中间差的是这一步",stage:"全学段",pillar:"家长认知",who:"家长",fmt:"口播",pr:"P0",win:"全年",
+ pts:["听懂 = 跟着老师的思路走一遍","会做 = 空白纸上自己生成第一步","缺的是「提取—启动」训练，不是智商"],
+ hook:"评论区留「年级 + 现象」，我回一条先试这个动作",asset:"家长手册",
+ why:"高频痛点，家长评论区最爱倒苦水"},
+
+{id:15,title:"初一数学不到 80，先别急着补课，先看这 3 样",alt:"初一数学掉到 80 以下，先别报班",stage:"初一",pillar:"家长认知",who:"家长",fmt:"图文",pr:"P0",win:"全年（考后一周最佳）",
+ pts:["作业本：有没有过程，还是只有答案","草稿纸：有没有分区、标号","错题本：有没有真的重做过"],
+ hook:"评论区回「自查」领《初一数学自查表》",asset:"家长一页纸 / 公众号家长手册",
+ why:"反「卖课」姿态，信任度最高，容易转粉"},
+
+{id:16,title:"家长越盯着写数学，孩子成绩越差？",alt:"陪写数学的边界：盯计划，不盯每一步",stage:"全学段",pillar:"家长认知",who:"家长",fmt:"口播",pr:"P1",win:"全年 / 开学季",
+ pts:["盯出依赖：没人催就不动笔","正确做法：定时不定题","三个边界：只查计划、不代改、不即时纠错"],
+ hook:"评论区投票：你家谁盯作业？",asset:"家庭教育指导师视角（真实身份）",
+ why:"情绪共鸣 + 站队式互动，评论率高"},
+
+{id:17,title:"孩子说「数学没用」，其实是没被这样讲过",alt:"数学在生活里：外卖满减、导航、抽卡",stage:"全学段",pillar:"家长认知",who:"家长+学生",fmt:"板书视频",pr:"P2",win:"全年 / 寒暑假",
+ pts:["外卖满减 → 分段函数","导航最短路径 → 几何与不等式","抽卡出货 → 概率直觉"],
+ hook:"评论区说一个孩子问过的问题，我用数学讲",asset:"高中数学知识网络图卡",
+ why:"有趣好传播，适合破圈涨泛粉"},
+
+{id:18,title:"12 年一线、12 届初三：一个深圳数学老师的自我介绍",alt:"深圳初高数学老师：我为什么开始做这个号",stage:"全学段",pillar:"人设信任",who:"家长",fmt:"口播",pr:"P0",win:"置顶 / 第 1 期",
+ pts:["12 年一线教学，带过 12 届初三、7 年+ 高三","前头部教培机构数学老师（小组课 · 讲义编辑）","高中数学教师资格证 · 家庭教育指导师（高级）"],
+ hook:"关注 + 置顶；评论区留「孩子年级 + 最头疼的板块」",asset:"操作手册「人设与账号」已有履历",
+ why:"置顶人设帖是所有流量的承接页，转粉率最高"},
+
+{id:19,title:"草稿纸这样打，数学少丢一半冤枉分",alt:"数学草稿纸：分区、标号、不跳步",stage:"全学段",pillar:"题型干货",who:"学生",fmt:"板书视频",pr:"P1",win:"全年 / 期中期末前",
+ pts:["分区：左边计算、右边推导","标号：对应题号，检查能回看","不跳步、不涂改，检查从草稿回看"],
+ hook:"收藏，晒一张孩子的草稿纸到评论区",asset:"可自制示范图",
+ why:"学生立刻能用，晒图带来 UGC 互动"},
+
+{id:20,title:"错题本别再抄题了，深圳初中数学这样记才有用",alt:"错题本做成了抄题本？三栏记法",stage:"初中",pillar:"题型干货",who:"学生+家长",fmt:"图文",pr:"P1",win:"全年 / 期末后",
+ pts:["不抄题：剪贴或记页码","只记三栏：错因 / 触发点 / 正确第一步","每周回炉 15 分钟，只做错过的"],
+ hook:"评论区回「错题」领错题卡模板",asset:"错题卡模板（可自制）",
+ why:"家长最舍得收藏的方法类内容"}
+];
+
+const CALENDAR = [
+ {time:"12 月中下旬（现在）", node:"期末冲刺周", ids:[8,20,19,7], note:"先发期末立刻能用的；20、19 收藏率最高"},
+ {time:"1 月", node:"期末考后一周", ids:[14,15,16], note:"考砸情绪高峰，家长认知帖最容易转粉"},
+ {time:"2 月", node:"寒假 / 开学", ids:[18,17,9], note:"补齐置顶人设帖；9 动点适合寒假预习"},
+ {time:"3 月", node:"开学考 + 深一模（3 月初）", ids:[13,5,10], note:"深一模后第一时间发 13；模考季 5、10 跟上"},
+ {time:"4 月", node:"中考一模 / 一轮结束", ids:[11,1,2], note:"二轮复习季：二次函数 + 政策"},
+ {time:"5 月", node:"志愿填报 5/23–6/1", ids:[3,16], note:"名额分配帖是全年政策类最强一条"},
+ {time:"6 月", node:"中考 6/26–28", ids:[1,2,4], note:"考前发 1、2；考后发 4 承接新高一"},
+ {time:"7–8 月", node:"暑假 / 新高一衔接", ids:[6,12,17], note:"高一预科流量，适合系列化"},
+ {time:"9–11 月", node:"开学 → 期中", ids:[6,7,10,12,16,19], note:"新学期第一波高峰，四周一轮"}
+];
+
+const FORMULAS = [
+ {f:"地域 + 数字 + 痛点", e:"深圳中考数学 100 分考 90 分钟，容错有多低", t:"【城市/年级】+【数字】+【家长真正在意的事】"},
+ {f:"身份 + 反常识", e:"12 年一线数学老师说句实话：刷题多不等于分高", t:"【教龄/身份】+ 说句实话：……"},
+ {f:"年级 + 症状 + 归因", e:"孩子「听得懂、一做就错」，问题出在哪", t:"【年级】+【具体症状】+ 问题出在哪"},
+ {f:"题型 + 套路数", e:"初一压轴动点题，其实只有 3 个套路", t:"【题型】其实只有【N】个套路"},
+ {f:"对比 + 悬念", e:"深圳「四大」和普通高中，孩子数学差在哪", t:"【A】和【B】，差在哪"},
+ {f:"时间 + 清单", e:"期末前两周，只做这 3 件事", t:"【考前 N 周】+ 只做这【N】件事"}
+];
+
+const SCRIPTS = [
+ {k:"① 评论区资料钩子", t:"「分值」收到～《2026 深圳中考数学分值·时间表》我整理好了，明晚评论区置顶统一发，先关注别走丢。（纯学习分享，不收费，也不推销课程）"},
+ {k:"② 收藏钩子", t:"先收藏，期末前两周翻出来照着做。做完还卡，评论区说下年级，我帮你判断断在哪。"},
+ {k:"③ 诊断三问（评论 / 私信通用）", t:"孩子几年级？最近一次数学多少分（满分多少）？主要丢在选择填空还是后面大题？"},
+ {k:"④ 私信承接（不报价 · 不承诺）", t:"这种情况挺常见。您先说下孩子年级和最近一次分数，再发一张最近卷子或作业的照片，我帮您看断在哪，再聊要不要补。"}
+];
+
+const COMPLIANCE = [
+ ["不写「保分 / 提分 / 保过 / 押题 / 包上名校」","只讲方法与过程，不做结果承诺"],
+ ["不用「最 / 第一 / 唯一 / 权威 / 顶级」等极限词","用可验证的事实替代（12 年一线、12 届初三）"],
+ ["不编造升学率、均分、排名数据","政策数字必须来自官方文件并标注年份"],
+ ["不出现「报名 / 名额 / 价格 / 优惠 / 限时」","资料分享就是资料分享"],
+ ["不在公开内容留微信 / 手机 / 二维码 / 机构名","资料走评论区置顶或站内私信"],
+ ["不出现学生全名、正脸、成绩单原图","一律打码，不收集学生信息表"],
+ ["不用他人照片 / 声音生成数字人","肖像权 · 声音权，自己的脸也要授权"],
+ ["AI 生成内容要标注「AI 生成」","《人工智能生成合成内容标识办法》2025-09-01 起施行"],
+ ["政策内容标注来源与年份","注明「以官方最新发布为准」"],
+ ["不贬低同行、不点名评价学校","只讲自己的方法和判断"]
+];
+
+const SOP = [
+ {w:"第 1 周", ids:"18 + 8 + 20", d:"置顶人设帖立住；主页三件套（头像 / 简介 / 背景）；评论区置顶关键词规则"},
+ {w:"第 2 周", ids:"9 + 19 + 14", d:"每条发布后 1 小时内回完前 10 条评论；钩子关键词开始有回复"},
+ {w:"第 3 周", ids:"15 + 16 + 10", d:"开填 KPI 表；对比哪条收藏率最高"},
+ {w:"第 4 周", ids:"2 + 5 + 复盘", d:"复盘钩子回复最多的那条 → 做成系列；下月排期照着日历走"}
+];
+
+const ASSETS = [
+ ["深圳初一数学学习全景图（12 图）", [7,9,15,20], "封面 / 内页直接裁图，标注「深圳」"],
+ ["初一上期末真题集（图卡）", [8,9,11], "题干截图 + 手写解析做板书视频"],
+ ["深圳四学段图卡（初一 / 初二 / 高一 / 高二 各 12 张）", [1,5,8,10,12], "对应学段图直接当封面或第 2 页"],
+ ["高中数学知识网络 15 图（浅色 / 深色）", [4,6,12,13,17], "高一函数、深一模结构直接用"],
+ ["家长一页纸 / 公众号家长手册", [14,15,16], "话术与自查表来源，做成可复制清单"],
+ ["运营手册 30 天日历（已上线）", [18,19,20], "与本表交替排期：手册偏日常，本表偏政策与节点"]
+];
+
+/* ============ RENDER ============ */
+const PILLAR_CLASS = {"政策数据":"blue","考试节点":"amber","题型干货":"green","家长认知":"violet","人设信任":"rose"};
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));
+
+function el(html){ const t=document.createElement("template"); t.innerHTML=html.trim(); return t.content.firstElementChild; }
+
+/* stats */
+(function(){
+  const s = $("#heroStats");
+  const stats = [["20","期可直接用选题"],["5","类内容支柱"],["8","个学段 / 年级覆盖"],["12-18","口径核对日期"]];
+  s.innerHTML = stats.map(([a,b]) => `<div class="stat"><b>${a}</b><small>${b}</small></div>`).join("");
+})();
+
+/* filters */
+const FILTERS = [
+  ["stage","学段", ["全部","初一","初二","初三","高一","高三","初中","高中","全学段"]],
+  ["pillar","支柱", ["全部","政策数据","考试节点","题型干货","家长认知","人设信任"]],
+  ["who","面向", ["全部","家长","学生","家长+学生"]],
+  ["fmt","形式", ["全部","图文","口播","板书视频","图文+口播"]]
+];
+const state = {stage:"全部", pillar:"全部", who:"全部", fmt:"全部", q:""};
+
+function renderFilters(){
+  const box = $("#filters");
+  box.innerHTML = FILTERS.map(([key,label,vals]) => `
+    <div class="frow">
+      <span class="flabel">${label}</span>
+      ${vals.map(v => `<button class="chip ${state[key]===v?"on":""}" data-fkey="${key}" data-fval="${v}">${v}</button>`).join("")}
+    </div>`).join("");
+}
+
+function filtered(){
+  const q = state.q.trim().toLowerCase();
+  return TOPICS.filter(t => {
+    if(state.stage!=="全部" && t.stage!==state.stage) return false;
+    if(state.pillar!=="全部" && t.pillar!==state.pillar) return false;
+    if(state.who!=="全部" && t.who!==state.who) return false;
+    if(state.fmt!=="全部" && t.fmt!==state.fmt) return false;
+    if(q){
+      const hay = [t.title,t.alt,t.pts.join(" "),t.hook,t.asset,t.why].join(" ").toLowerCase();
+      if(!hay.includes(q)) return false;
+    }
+    return true;
+  });
+}
+
+function getPublished(){ try{ return JSON.parse(localStorage.getItem("szxhs_published_v1")||"[]"); }catch(e){ return []; } }
+function setPublished(arr){ try{ localStorage.setItem("szxhs_published_v1", JSON.stringify(arr)); }catch(e){} }
+
+function cardHTML(t){
+  const pub = getPublished().includes(t.id);
+  return `
+  <article class="tcard ${pub?"published":""}" data-id="${t.id}">
+    <div class="tc-top">
+      <span class="tc-id">NO.${String(t.id).padStart(2,"0")}</span>
+      <span class="pill ${PILLAR_CLASS[t.pillar]||"green"}">${t.pillar}</span>
+      <span class="pill ghost">${t.stage}</span>
+      <span class="pill ghost">${t.who}</span>
+      <span class="pill ghost">${t.fmt}</span>
+      <span class="pill pr" style="margin-left:auto">${t.pr}</span>
+    </div>
+    <h3 class="ttl">${esc(t.title)}</h3>
+    <p class="talt">备选：${esc(t.alt)}</p>
+    <div class="tmeta">
+      <span><b>发布窗口</b>${esc(t.win)}</span>
+    </div>
+    <ul class="tpts">${t.pts.map(p=>`<li>${esc(p)}</li>`).join("")}</ul>
+    <div class="thook"><b>转粉钩子</b>${esc(t.hook)}</div>
+    <div class="tfoot">
+      <span class="why">${esc(t.why)}</span>
+      <label class="pub-label"><input type="checkbox" data-pub="${t.id}" ${pub?"checked":""}>已发布</label>
+      <button class="copy-btn" data-copy-md="${t.id}">复制</button>
+    </div>
+  </article>`;
+}
+
+function renderCards(){
+  const list = filtered();
+  const box = $("#cards");
+  box.innerHTML = list.length ? list.map(cardHTML).join("") : `<div class="empty">没有匹配的选题，换个关键词或清空筛选试试。</div>`;
+  $("#count").textContent = `显示 ${list.length} / 20 期`;
+  updateProgress();
+}
+
+function updateProgress(){
+  const arr = getPublished();
+  const n = TOPICS.filter(t=>arr.includes(t.id)).length;
+  $("#pubCount").textContent = n;
+  $("#pubBar").style.width = (n/TOPICS.length*100)+"%";
+}
+
+/* ---- bars ---- */
+function renderBars(){
+  const pbox = $("#pillarBars"), sbox = $("#stageBars");
+  const pColors = {"政策数据":"#2f5f96","考试节点":"#b9772a","题型干货":"#0f6b5c","家长认知":"#6a4a9c","人设信任":"#b03a67"};
+  const count = (key) => { const m={}; TOPICS.forEach(t=>m[t[key]]=(m[t[key]]||0)+1); return m; };
+  const pc = count("pillar");
+  const pmax = Math.max(...Object.values(pc));
+  pbox.innerHTML = Object.keys(pc).map(k=>{
+    const v=pc[k], w=Math.max(8, v/pmax*100);
+    return `<div class="brow"><span class="bl">${k}</span><span class="track"><i class="fill" style="width:${w}%;background:${pColors[k]||"#0f6b5c"}">${v} 期</i></span><span class="bv">${(v/20*100).toFixed(0)}%</span></div>`;
+  }).join("");
+  const sc = count("stage");
+  const smax = Math.max(...Object.values(sc));
+  const order = ["初一","初二","初三","初中","高一","高中","高三","全学段"];
+  sbox.innerHTML = order.filter(k=>sc[k]).map(k=>{
+    const v=sc[k], w=Math.max(8, v/smax*100);
+    return `<div class="brow"><span class="bl">${k}</span><span class="track"><i class="fill" style="width:${w}%;background:#0f6b5c">${v} 期</i></span><span class="bv">${v}</span></div>`;
+  }).join("");
+}
+
+/* ---- calendar ---- */
+function renderCalendar(){
+  $("#calBody").innerHTML = CALENDAR.map(r=>`
+    <tr>
+      <td><b>${esc(r.time)}</b></td>
+      <td>${esc(r.node)}</td>
+      <td>${r.ids.map(id=>`<span class="id">${String(id).padStart(2,"0")}</span>`).join("")}</td>
+      <td><small style="margin:0">${esc(r.note)}</small></td>
+    </tr>`).join("");
+}
+
+/* ---- formula ---- */
+function renderFormulas(){
+  $("#formulaList").innerHTML = FORMULAS.map((f,i)=>`
+    <div class="fitem">
+      <div class="fno">${String(i+1).padStart(2,"0")}</div>
+      <div class="fb">
+        <div class="fname">${esc(f.f)}</div>
+        <div class="fex">例：${esc(f.e)}</div>
+        <div class="ftpl">模板：${esc(f.t)}</div>
+      </div>
+      <button class="copy-btn" data-copy-text="${esc(f.t)}">复制模板</button>
+    </div>`).join("");
+}
+
+/* ---- scripts ---- */
+function renderScripts(){
+  $("#scriptList").innerHTML = SCRIPTS.map(s=>`
+    <div class="fitem">
+      <div class="fb">
+        <div class="fname">${esc(s.k)}</div>
+        <div class="fex" style="white-space:pre-wrap">${esc(s.t)}</div>
+      </div>
+      <button class="copy-btn" data-copy-text="${esc(s.t)}">复制</button>
+    </div>`).join("");
+}
+
+/* ---- compliance ---- */
+function renderCompliance(){
+  $("#complianceList").innerHTML = COMPLIANCE.map((c,i)=>`
+    <div class="ci"><span class="n">${String(i+1).padStart(2,"0")}</span><div><b>${esc(c[0])}</b><br>${esc(c[1])}</div></div>`).join("");
+}
+
+/* ---- SOP + KPI ---- */
+const KPI_KEY = "szxhs_kpi_v1";
+function renderSop(){
+  $("#sopList").innerHTML = SOP.map(s=>`
+    <div style="display:flex;gap:10px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:13px;color:var(--ink2)">
+      <b style="flex:none;width:52px;color:var(--accent)">${esc(s.w)}</b>
+      <div><b style="color:var(--ink)">发 ${esc(s.ids)}</b><br><span style="font-size:12.5px">${esc(s.d)}</span></div>
+    </div>`).join("");
+  const saved = (()=>{ try{ return JSON.parse(localStorage.getItem(KPI_KEY)||"{}"); }catch(e){ return {}; } })();
+  const weeks = ["第 1 周","第 2 周","第 3 周","第 4 周"];
+  const fields = ["posts","views","comments","follows","hooks"];
+  $("#kpiBody").innerHTML = weeks.map((w,ri)=>`
+    <tr>
+      <td><b>${w}</b></td>
+      ${fields.map(f=>`<td><input data-kpi="${ri}-${f}" value="${esc(saved[ri+"-"+f]||"")}" placeholder="—"></td>`).join("")}
+    </tr>`).join("");
+  $("#kpiBody").addEventListener("input", e=>{
+    const inp = e.target.closest("input[data-kpi]"); if(!inp) return;
+    const obj = (()=>{ try{ return JSON.parse(localStorage.getItem(KPI_KEY)||"{}"); }catch(e){ return {}; } })();
+    obj[inp.dataset.kpi] = inp.value;
+    try{ localStorage.setItem(KPI_KEY, JSON.stringify(obj)); }catch(err){}
+  });
+}
+
+/* ---- assets ---- */
+function renderAssets(){
+  $("#assetBody").innerHTML = ASSETS.map(a=>`
+    <tr>
+      <td><b>${esc(a[0])}</b></td>
+      <td>${a[1].map(id=>`<span class="id">${String(id).padStart(2,"0")}</span>`).join("")}</td>
+      <td>${esc(a[2])}</td>
+    </tr>`).join("");
+}
+
+/* ---- copy helpers ---- */
+function copyText(txt, btn){
+  const done = ()=>{ if(btn){ const o=btn.textContent; btn.textContent="已复制 ✓"; btn.classList.add("done"); setTimeout(()=>{btn.textContent=o; btn.classList.remove("done");}, 1400); } toast("已复制到剪贴板"); };
+  if(navigator.clipboard && window.isSecureContext){
+    navigator.clipboard.writeText(txt).then(done).catch(()=>fallbackCopy(txt, done));
+  } else fallbackCopy(txt, done);
+}
+function fallbackCopy(txt, cb){
+  const ta = document.createElement("textarea");
+  ta.value = txt; ta.style.position="fixed"; ta.style.opacity="0";
+  document.body.appendChild(ta); ta.select();
+  try{ document.execCommand("copy"); }catch(e){}
+  document.body.removeChild(ta); cb && cb();
+}
+let toastTimer;
+function toast(msg){
+  const t = $("#toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastTimer); toastTimer = setTimeout(()=>t.classList.remove("show"), 1600);
+}
+
+function topicMd(t){
+  return `### ${String(t.id).padStart(2,"0")}. ${t.title}\n`
+   + `- 备选标题：${t.alt}\n`
+   + `- 学段：${t.stage}｜支柱：${t.pillar}｜面向：${t.who}｜形式：${t.fmt}｜优先级：${t.pr}\n`
+   + `- 发布窗口：${t.win}\n`
+   + `- 核心要点：\n${t.pts.map(p=>"  - "+p).join("\n")}\n`
+   + `- 转粉钩子：${t.hook}\n`
+   + `- 对应素材：${t.asset}\n`
+   + `- 为什么能爆：${t.why}\n`;
+}
+
+/* ---- events ---- */
+function bindEvents(){
+  document.addEventListener("click", e=>{
+    const chip = e.target.closest(".chip");
+    if(chip){ state[chip.dataset.fkey] = chip.dataset.fval; renderFilters(); renderCards(); return; }
+
+    const mdBtn = e.target.closest("[data-copy-md]");
+    if(mdBtn){ const t = TOPICS.find(x=>x.id===+mdBtn.dataset.copyMd); copyText(topicMd(t), mdBtn); return; }
+
+    const txtBtn = e.target.closest("[data-copy-text]");
+    if(txtBtn){ copyText(txtBtn.dataset.copyText, txtBtn); return; }
+  });
+
+  document.addEventListener("change", e=>{
+    const cb = e.target.closest("input[data-pub]");
+    if(cb){
+      const id = +cb.dataset.pub; const arr = getPublished();
+      const i = arr.indexOf(id);
+      if(cb.checked && i<0) arr.push(id); if(!cb.checked && i>=0) arr.splice(i,1);
+      setPublished(arr);
+      cb.closest(".tcard").classList.toggle("published", cb.checked);
+      updateProgress();
+    }
+  });
+
+  $("#q").addEventListener("input", e=>{ state.q = e.target.value; renderCards(); });
+  $("#clearBtn").addEventListener("click", ()=>{
+    state.stage="全部"; state.pillar="全部"; state.who="全部"; state.fmt="全部"; state.q="";
+    $("#q").value=""; renderFilters(); renderCards();
+  });
+  $("#resetPub").addEventListener("click", ()=>{
+    setPublished([]); renderCards(); toast("已重置发布进度");
+  });
+
+  $("#copyAll").addEventListener("click", e=>{
+    const head = `# 深圳初高中数学 · 小红书 20 期选题作战板\n> 口径核对：2026-12-18（深圳 2026 新中考：总分 630，数学 100 分 90 分钟）\n\n`;
+    copyText(head + TOPICS.map(topicMd).join("\n"), e.target);
+  });
+  $("#copyTitles").addEventListener("click", e=>{
+    copyText(TOPICS.map(t=>`${String(t.id).padStart(2,"0")} ${t.title}`).join("\n"), e.target);
+  });
+  $("#copyTsv").addEventListener("click", e=>{
+    const header = ["编号","标题","备选标题","学段","支柱","面向","形式","优先级","发布窗口","核心要点","转粉钩子","对应素材","为什么能爆"];
+    const rows = TOPICS.map(t=>[
+      String(t.id).padStart(2,"0"), t.title, t.alt, t.stage, t.pillar, t.who, t.fmt, t.pr, t.win,
+      t.pts.join(" / "), t.hook, t.asset, t.why
+    ].map(x=>String(x).replace(/[\t\n]/g," ")).join("\t"));
+    copyText([header.join("\t"), ...rows].join("\n"), e.target);
+  });
+
+  $("#themeBtn").addEventListener("click", ()=>{
+    const cur = document.documentElement.getAttribute("data-theme")==="dark" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", cur);
+    $("#themeBtn").textContent = cur==="dark" ? "浅色" : "深色";
+    try{ localStorage.setItem("szxhs_theme", cur); }catch(err){}
+  });
+}
+
+/* ---- init ---- */
+(function init(){
+  try{
+    const th = localStorage.getItem("szxhs_theme");
+    if(th==="dark"){ document.documentElement.setAttribute("data-theme","dark"); $("#themeBtn").textContent="浅色"; }
+  }catch(e){}
+  renderFilters(); renderCards(); renderBars(); renderCalendar(); renderFormulas();
+  renderScripts(); renderCompliance(); renderSop(); renderAssets(); bindEvents();
+})();
+</script>
+</body>
+</html>
